@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Create Account</title>
+    <link rel="stylesheet" href="{% static 'register/register.css' %}">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <h1>Create Account</h1>
+            <p>Join us today and get started</p>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            Account created successfully! You can now sign in.
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            Please fix the errors below and try again.
+        </div>
+
+        <form id="registerForm" method="post">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    {{ form.first_name }}
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    {{ form.last_name }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                {{ form.email }}
+                <div id="emailError" class="field-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                {{ form.password }}
+                <div id="passwordStrength" class="password-strength">
+                    <div class="password-strength-bar"></div>
+                </div>
+                <div class="password-requirements">
+                    <div class="requirement" id="lengthReq">At least 8 characters</div>
+                    <div class="requirement" id="upperReq">One uppercase letter</div>
+                    <div class="requirement" id="lowerReq">One lowercase letter</div>
+                    <div class="requirement" id="numberReq">One number</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                {{ form.confirm_password }}
+                <div id="confirmPasswordError" class="field-error"></div>
+            </div>
+
+            <div class="terms-checkbox">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">
+                    I agree to the <a href="#" id="termsLink">Terms of Service</a> 
+                    and <a href="#" id="privacyLink">Privacy Policy</a>
+                </label>
+            </div>
+
+            <button type="submit" class="register-btn" id="submitBtn">Create Account</button>
+        </form>
+
+        <div class="login-link">
+            <p>Already have an account?</p>
+            <a href="{% url 'login' %}" class="login-btn-link">Sign In Instead</a>
+        </div>
+    </div>
+
+    <script src="{% static 'register/register.js' %}"></script>
+</body>
+</html>
